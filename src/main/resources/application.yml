@@ -1,0 +1,54 @@
+spring:
+  webflux:
+    base-path: /
+  application:
+    name: spring-ai-mcp-server
+  ai:
+    mcp:
+      server:
+        name: ${spring.application.name}
+        protocol: STREAMABLE
+        streamable-http:
+          mcp-endpoint: /mcp
+        version: 0.1.0
+        type: SYNC
+        instructions: "AI 수영 매크로 만들기에 대한 내용입니다."
+        tool-scanning:
+          enabled: false
+    model:
+      chat: ollama
+      embedding: ollama
+    ollama:
+      init:
+        pull-model-strategy: when_missing
+      chat:
+        options:
+          model: hf.co/rippertnt/HyperCLOVAX-SEED-Text-Instruct-1.5B-Q4_K_M-GGUF
+      embedding:
+        options:
+          model: bge-m3
+server:
+  error:
+    include-message: always
+    include-stacktrace: always
+  port: 8082
+  tomcat:
+    compression:
+      enabled: false
+
+app:
+  chat:
+    default-system-prompt:
+  etl:
+    pipeline:
+      init: true
+  vectorstore:
+    in-memory.enabled: true
+  rag:
+    documents-location-pattern: classpath:fastcampus-springai.pdf
+
+
+logging:
+  level:
+    org.springframework.ai.mcp: DEBUG
+    org.springframework.web: DEBUG
